@@ -1,0 +1,22 @@
+# Build check. The Azure Web App this project used to deploy to (AutoApiTester)
+# has been removed, so the workflow now only restores and builds the API.
+name: Build
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '6.0.x'
+      - run: dotnet build AutoApiProject.sln --configuration Release
